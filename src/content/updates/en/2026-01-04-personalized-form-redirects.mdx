@@ -1,0 +1,37 @@
+---
+title: Personalized Form Redirects
+slug: personalized-form-redirects
+type: added
+language: en
+date: 2026-01-04
+version: 0.18.0
+description: "Use Liquid to personalize the thank-you page of your signup forms and customize what happens when a double opt-in link has expired."
+ogImage: 2026-01-04-personalized-form-redirects.png
+---
+
+_Send new subscribers to a personalized thank-you page and choose what happens when a double opt-in link has expired._
+
+<KeilaImage
+  src="/src/assets/updates/2026-01-04-personalized-form-redirects.png"
+  alt="Screenshot of the Keila form settings with a personalized thank-you redirect URL."
+  maxWidth={308}
+/>
+
+## Personalized Thank-You Pages
+
+The **Thank you redirect URL** of your signup forms now supports Liquid. This lets you pass information about the new
+subscriber on to your own website, e.g. to greet them by name or to connect the signup with your own systems:
+
+```
+https://example.com/thanks?name={{ contact.first_name | url_encode }}
+```
+
+All contact fields are available, including `contact.id`, `contact.email`, and any custom fields in `contact.data`.
+
+If you're using double opt-in, subscribers are redirected after they have clicked the confirmation link.
+
+## Expired Double Opt-In Links
+
+Sometimes subscribers click their double opt-in link after it has expired, or click it a second time. For these cases,
+you can now set a custom **Double Opt-in Failure Message** or a **Double Opt-in Failure Redirect URL** in the
+**Double Opt-in** tab of the form editor.
