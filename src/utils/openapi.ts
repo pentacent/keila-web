@@ -20,15 +20,19 @@ export interface ApiTag {
   operations: ApiOperation[];
 }
 
-// Display name and URL slug for the known tags. The spec's top-level `tags`
-// array is empty, so tags are derived from operations; unknown tags fall back
-// to their raw name and a lowercased slug.
+// Display name and URL slug for the known tags. Tags are derived from
+// operations; unknown tags fall back to their raw name and a lowercased slug.
 const TAG_DISPLAY: Record<string, { title: string; slug: string }> = {
   Contacts: { title: "Contacts", slug: "contacts" },
   Segment: { title: "Segments", slug: "segments" },
   Forms: { title: "Forms", slug: "forms" },
   Campaign: { title: "Campaigns", slug: "campaigns" },
+  Template: { title: "Templates", slug: "templates" },
   Sender: { title: "Senders", slug: "senders" },
+  "Transactional Messages": {
+    title: "Transactional Messages",
+    slug: "transactional-messages",
+  },
 };
 
 const HTTP_METHODS = ["get", "post", "put", "patch", "delete"];
@@ -106,7 +110,7 @@ export async function getApiTags(): Promise<ApiTag[]> {
       const meta = TAG_DISPLAY[name];
       return {
         name,
-        slug: meta?.slug ?? name.toLowerCase(),
+        slug: meta?.slug ?? name.toLowerCase().replace(/\s+/g, "-"),
         title: meta?.title ?? name,
         description: tagDescriptions[name],
         operations,
