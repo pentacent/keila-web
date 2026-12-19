@@ -1,0 +1,94 @@
+---
+// Links to the PDFs of a set of legal documents, with the titles from the
+// keila-legal release (see scripts/fetch-legal.mjs). Used above the terms and
+// the privacy policy (ArticleLayout) and on the DPA page (MDX).
+import DocumentArrowDown from "./icons/DocumentArrowDown.astro";
+import { useTranslations } from "../utils/i18n";
+import type { language } from "../utils/translations";
+
+interface Props {
+  set: "terms" | "privacy" | "dpa";
+  // Defaults to the page language
+  lang?: language;
+}
+
+interface Manifest {
+  release: string;
+  documents: { name: string; lang: string; title: string; pdf: string }[];
+}
+
+// Order of the documents in the list. Documents of a later release that are
+// not listed here are appended in manifest order.
+const ORDER = [
+  "terms",
+  "dpa",
+  "tom",
+  "subcontractors",
+  "data-export",
+  "privacy",
+  "privacy-processors",
+];
+
+// The terms list every document of the release except the privacy policy and
+// its annex, which are not part of the contract.
+const PRIVACY_DOCUMENTS = ["privacy", "privacy-processors"];
+const SETS: Record<Props["set"], (name: string) => boolean> = {
+  terms: (name) => !PRIVACY_DOCUMENTS.includes(name),
+  privacy: (name) => PRIVACY_DOCUMENTS.includes(name),
+  dpa: (name) => ["dpa", "tom", "subcontractors"].includes(name),
+};
+
+const HEADINGS = {
+  terms: "legal.related.terms",
+  privacy: "legal.related.privacy",
+  dpa: "legal.related.dpa",
+} as const;
+
+// The legal documents exist in English and German. Other languages show the
+// English texts.
+const DOCUMENT_LANGS = ["en", "de"];
+
+const rank = (name: string) =>
+  ORDER.includes(name) ? ORDER.indexOf(name) : ORDER.length;
+
+// Written by scripts/fetch-legal.mjs; missing without LEGAL_RELEASE_TOKEN.
+const manifests = import.meta.glob<Manifest>(
+  "/src/generated/legal-manifest.json",
+  { eager: true, import: "default" }
+);
+const manifest = Object.values(manifests)[0];
+
+const { set } = Astro.props;
+const requestedLang = Astro.props.lang ?? (Astro.currentLocale as language);
+const lang = DOCUMENT_LANGS.includes(requestedLang) ? requestedLang : "en";
+const t = useTranslations(lang);
+
+const documents = (manifest?.documents ?? [])
+  .filter((doc) => doc.lang === lang && SETS[set](doc.name))
+  .sort((a, b) => rank(a.name) - rank(b.name));
+---
+
+{
+  documents.length > 0 && (
+    <aside class="not-prose mb-12 rounded-lg bg-gray-50 p-6">
+      <h2 class="mb-5 text-base font-bold text-gray-700">
+        {t(HEADINGS[set])}
+      </h2>
+      <ul class="flex flex-col gap-2">
+        {documents.map((doc) => (
+          <li>
+            <a
+              href={`/legal/${doc.pdf}`}
+              class="group inline-flex items-center gap-3"
+            >
+              <DocumentArrowDown class="h-6 w-6 shrink-0 text-gray-400 group-hover:text-green-600" />
+              <span class="text-base font-medium text-gray-900 group-hover:underline">
+                {doc.title}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}

@@ -109,6 +109,10 @@ export const strings = {
       "We'd like to store a cookie to remember how you found our website. This helps us understand how visitors learn about Keila.",
     "cookie-consent.yes": "Okay",
     "cookie-consent.no": "No",
+    "legal.as-of": "As of",
+    "legal.related.terms": "Terms, DPA and annexes as PDF files",
+    "legal.related.privacy": "Privacy policy and annex as PDF files",
+    "legal.related.dpa": "DPA and annexes as PDF files",
   },
   de: {
     lang: "Deutsch",
@@ -197,6 +201,10 @@ export const strings = {
       "Wir möchten einen Cookie speichern, um nachzuvollziehen, wie du auf unsere Website aufmerksam geworden bist. So können wir besser verstehen, wie Besucher Keila finden.",
     "cookie-consent.yes": "Okay",
     "cookie-consent.no": "Nein",
+    "legal.as-of": "Stand",
+    "legal.related.terms": "AGB, AVV und Anlagen als PDF-Dateien",
+    "legal.related.privacy": "Datenschutzerklärung und Anlage als PDF-Dateien",
+    "legal.related.dpa": "AVV und Anlagen als PDF-Dateien",
   },
   fr: {
     lang: "Français",

@@ -1,0 +1,37 @@
+---
+// Subtitle and date of a legal document from the keila-legal release (see
+// scripts/fetch-legal.mjs). The PDFs are linked by LegalRelatedDocuments.
+import type { CollectionEntry } from "astro:content";
+import { useTranslations } from "../utils/i18n";
+import type { language } from "../utils/translations";
+
+interface Props {
+  entry: CollectionEntry<"legal">;
+}
+
+const { entry } = Astro.props;
+const { subtitle, date } = entry.data;
+// Labels follow the language of the text. French pages show the English text.
+const lang = entry.data.lang as language;
+const t = useTranslations(lang);
+
+// "15 December 2026" / "15.12.2026"
+const formattedDate = date?.toLocaleDateString(
+  lang === "de" ? "de-DE" : "en-GB",
+  lang === "de"
+    ? { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }
+    : { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }
+);
+---
+
+<div class="not-prose -mt-4 mb-8">
+  {subtitle && <p class="text-2xl text-gray-700 mb-6">{subtitle}</p>}
+  {
+    date && (
+      <p class="text-xl text-gray-700">
+        {t("legal.as-of")}{" "}
+        <time datetime={date.toISOString().slice(0, 10)}>{formattedDate}</time>
+      </p>
+    )
+  }
+</div>

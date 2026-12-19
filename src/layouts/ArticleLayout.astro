@@ -4,6 +4,7 @@ import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import Layout from "./Layout.astro";
 import type { language } from "../utils/translations";
+import { getLangAndI18nId } from "../utils/i18n";
 
 import KeilaImage from "../components/KeilaImage.astro";
 import Email from "../components/Email.astro";
@@ -12,12 +13,21 @@ import GitHubIssue from "../components/GitHubIssue.astro";
 import GitHubRoadmap from "../components/GitHubRoadmap.astro";
 import LibreFriends from "../components/LibreFriends.astro";
 import I18NLink from "../components/I18nLink.astro";
+import LegalDocumentInfo from "../components/LegalDocumentInfo.astro";
+import LegalRelatedDocuments from "../components/LegalRelatedDocuments.astro";
 
 const lang = Astro.currentLocale as language;
 const { entry, translations } = Astro.props;
 const { slug } = Astro.params;
 const { Content, components } = await render(entry);
 const { hero } = entry.data;
+const isReleasedLegalDocument = entry.collection === "legal" && entry.data.date;
+// The terms and the privacy policy list their PDFs above the text.
+const [, i18nId] = getLangAndI18nId(entry);
+const legalDocumentSet =
+  isReleasedLegalDocument && (i18nId === "terms" || i18nId === "privacy")
+    ? i18nId
+    : undefined;
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
   "/src/assets/**/*.{jpeg,jpg,png,gif,webp,svg}",
@@ -61,6 +71,15 @@ const heroRatio = heroImage && heroImage.width / heroImage.height;
       class="prose prose-xl prose-table:text-left prose-th:bg-gray-200 prose-th:p-2 prose-td:p-2 mx-auto"
     >
       {!entry.data.hideTitle && <h1>{entry.data.title}</h1>}
+      {isReleasedLegalDocument && <LegalDocumentInfo entry={entry} />}
+      {
+        legalDocumentSet && (
+          <LegalRelatedDocuments
+            set={legalDocumentSet}
+            lang={entry.data.lang}
+          />
+        )
+      }
       <Content
         id="content"
         components={{
@@ -69,6 +88,7 @@ const heroRatio = heroImage && heroImage.width / heroImage.height;
           GitHubRoadmap,
           I18NLink,
           KeilaImage,
+          LegalRelatedDocuments,
           LibreFriends,
           Plans,
           Email,

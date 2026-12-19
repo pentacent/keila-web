@@ -3,9 +3,10 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
+    "dev": "npm run fetch-legal && astro dev",
+    "start": "npm run fetch-legal && astro dev",
+    "build": "npm run fetch-legal && astro build",
+    "fetch-legal": "node --env-file-if-exists=.env scripts/fetch-legal.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "format": "prettier --write .",

@@ -4,8 +4,19 @@ dist/
 # generated types
 .astro/
 
+# legal documents from the keila-legal release (scripts/fetch-legal.mjs)
+/public/legal/
+/src/content/legal/*/terms.md
+/src/content/legal/*/privacy.md
+/src/content/legal/*/terms.mdx
+/src/content/legal/*/privacy.mdx
+/src/generated/
+
 # dependencies
 node_modules/
+
+# git worktrees (separate checkouts of other work in progress)
+worktrees/
 
 # logs
 npm-debug.log*
@@ -22,3 +33,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# AI stuff
+.superpowers/
+/docs/

@@ -54,10 +54,12 @@ const legalCollection = defineCollection({
   loader: contentLoader("legal"),
   schema: z.object({
     title: z.string(),
+    subtitle: z.string().optional(),
     lang: z.string().optional(),
     localSlug: z.string().optional(),
     disableTranslations: z.boolean().optional().default(false),
     description: z.string().optional(),
+    date: z.date().optional(),
   }),
 });
 

@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+  # Sent by pentacent/keila-legal after each release of the legal documents
+  repository_dispatch:
+    types:
+      - legal-release
+  workflow_dispatch:
 
 jobs:
   build:
@@ -21,6 +26,9 @@ jobs:
             ~/.npm
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
       - name: "Build & Deploy"
+        env:
+          # Read access to the releases of pentacent/keila-legal
+          LEGAL_RELEASE_TOKEN: ${{ secrets.LEGAL_RELEASE_TOKEN }}
         run: |
           # Install packages and build
           npm ci
